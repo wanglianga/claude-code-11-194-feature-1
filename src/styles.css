@@ -554,3 +554,265 @@ summary:focus-visible {
     animation: none;
   }
 }
+
+/* ---------- 工作台切换（校样 / 补织描线） ---------- */
+
+.desk-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.desk-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 3px;
+  align-self: flex-start;
+  background: #e7e3d8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.desk-tab {
+  min-height: 30px;
+  padding: 4px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.desk-tab:hover {
+  color: var(--ink);
+}
+
+.desk-tab-active {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.desk-panel[hidden] {
+  display: none !important;
+}
+
+.proof-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* ---------- 补织描线 ---------- */
+
+.repair {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.repair-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.repair-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 24px;
+  padding: 0 2px;
+}
+
+#repair-label {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#repair-cursor,
+#repair-count {
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  background: rgba(47, 93, 80, 0.08);
+  border-radius: 5px;
+  padding: 1px 8px;
+}
+
+#repair-count {
+  background: rgba(255, 196, 48, 0.18);
+}
+
+#repair-message {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ok);
+  flex: 1 1 240px;
+  min-height: 1.3em;
+}
+
+.repair-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.repair-stage {
+  position: relative;
+  width: 600px;
+  max-width: 100%;
+  aspect-ratio: 1200 / 800;
+  flex: 0 1 auto;
+}
+
+#cloth {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--canvas-bg);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  touch-action: none;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+  border-radius: 4px;
+}
+
+.repair-stage[data-view='review'] #cloth {
+  cursor: default;
+}
+
+/* 甲工段标线：左侧 480×400 区域（占 1200×800 的 40% × 50%）。 */
+.repair-region {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40%;
+  height: 50%;
+  border-right: 1.5px dashed rgba(47, 93, 80, 0.9);
+  border-bottom: 1.5px dashed rgba(47, 93, 80, 0.9);
+  pointer-events: none;
+  border-bottom-right-radius: 4px;
+}
+
+.repair-region-tag {
+  position: absolute;
+  left: 4px;
+  bottom: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #1c3a31;
+  background: rgba(255, 253, 248, 0.82);
+  border: 1px solid rgba(47, 93, 80, 0.5);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.repair-panel {
+  flex: 1 1 150px;
+  min-width: 140px;
+  max-width: 190px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 9px 8px;
+  box-shadow: var(--shadow);
+  font-size: 0.82rem;
+}
+
+.repair-panel h2 {
+  margin: 4px 0 4px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+}
+
+.draft-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.draft-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f7f5ee;
+}
+
+#signed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+#signed-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+
+#signed-list button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#signed-list li.signed-item-active button {
+  border-color: var(--marker-cursor);
+  box-shadow: 0 0 0 1px var(--marker-cursor);
+}
+
+.repair-note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #8a8794;
+}
+
+@media (max-height: 760px) {
+  .repair-toolbar {
+    padding: 4px 10px;
+  }
+
+  .repair-note {
+    display: none;
+  }
+
+  .repair-panel {
+    max-width: 176px;
+  }
+}

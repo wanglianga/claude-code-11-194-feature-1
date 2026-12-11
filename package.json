@@ -10,7 +10,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "serve:dist": "node scripts/serve-dist.mjs",
-    "acceptance": "node scripts/acceptance.mjs"
+    "acceptance": "node scripts/acceptance.mjs",
+    "acceptance:repair": "node scripts/repair-acceptance.mjs",
+    "acceptance:all": "npm run acceptance && npm run acceptance:repair"
   },
   "dependencies": {
     "react": "19.1.0",

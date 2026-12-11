@@ -1,4 +1,5 @@
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
+import { DeskTabs } from './components/DeskTabs';
 import { HistoryList } from './components/HistoryList';
 import { PerfPanel } from './components/PerfPanel';
 import { Toolbar } from './components/Toolbar';
@@ -301,51 +302,57 @@ export default function App() {
         </p>
       </header>
 
-      <Toolbar
-        batch={batch}
-        sample={sample}
-        face={face}
-        loading={loadState.status === 'loading'}
-        canSign={canSign}
-        cursor={cursor}
-        onBatchChange={handleBatchChange}
-        onSampleChange={handleSampleChange}
-        onFlip={handleFlip}
-        onSign={handleSign}
+      <DeskTabs
+        proofDesk={
+          <div className="proof-desk">
+            <Toolbar
+              batch={batch}
+              sample={sample}
+              face={face}
+              loading={loadState.status === 'loading'}
+              canSign={canSign}
+              cursor={cursor}
+              onBatchChange={handleBatchChange}
+              onSampleChange={handleSampleChange}
+              onFlip={handleFlip}
+              onSign={handleSign}
+            />
+
+            <div className="statusline">
+              <p id="label" data-batch={batch} data-sample={sample} data-face={face}>
+                {batch} 批 · {sample} 号 · {faceLabel(face)}
+              </p>
+              <p
+                id="cursor"
+                data-warp={cursor ? cursor.warp : ''}
+                data-weft={cursor ? cursor.weft : ''}
+                data-face={cursor ? cursor.face : ''}
+                aria-live="polite"
+              >
+                {cursor ? `经纱 ${cursor.warp} · 纬纱 ${cursor.weft}` : '请点补织格'}
+              </p>
+              <output id="message" role="status">
+                {messageText}
+              </output>
+            </div>
+
+            <WeaveStage
+              canvasRef={canvasRef}
+              face={face}
+              loading={loadState.status === 'loading'}
+              error={loadState.status === 'error' ? loadState.error : null}
+              cursor={cursor}
+              visibleMarks={visibleMarks}
+              onCanvasClick={handleCanvasClick}
+              onRetry={() => setRetryToken((token) => token + 1)}
+            />
+
+            <HistoryList marks={marks} lastSignedId={lastSignedId} onOpenMark={handleOpenMark} />
+
+            <PerfPanel />
+          </div>
+        }
       />
-
-      <div className="statusline">
-        <p id="label" data-batch={batch} data-sample={sample} data-face={face}>
-          {batch} 批 · {sample} 号 · {faceLabel(face)}
-        </p>
-        <p
-          id="cursor"
-          data-warp={cursor ? cursor.warp : ''}
-          data-weft={cursor ? cursor.weft : ''}
-          data-face={cursor ? cursor.face : ''}
-          aria-live="polite"
-        >
-          {cursor ? `经纱 ${cursor.warp} · 纬纱 ${cursor.weft}` : '请点补织格'}
-        </p>
-        <output id="message" role="status">
-          {messageText}
-        </output>
-      </div>
-
-      <WeaveStage
-        canvasRef={canvasRef}
-        face={face}
-        loading={loadState.status === 'loading'}
-        error={loadState.status === 'error' ? loadState.error : null}
-        cursor={cursor}
-        visibleMarks={visibleMarks}
-        onCanvasClick={handleCanvasClick}
-        onRetry={() => setRetryToken((token) => token + 1)}
-      />
-
-      <HistoryList marks={marks} lastSignedId={lastSignedId} onOpenMark={handleOpenMark} />
-
-      <PerfPanel />
 
       <footer className="app-footer">
         全部样布为合成织机试织记录；签认与上次位置仅保存在本机浏览器（localStorage），刷新或重开页面后可恢复。
